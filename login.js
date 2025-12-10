@@ -1,4 +1,4 @@
-// ---------- SIGNUP ----------
+// SIGNUP
 function signup() {
     
     let username = document.getElementById("SignupUsername").value;
@@ -21,7 +21,7 @@ function signup() {
 
 
 
-// ---------- LOGIN ----------
+//LOGIN
 function login() {
     let username = document.getElementById("Username").value;
     let password = document.getElementById("Password").value;
@@ -42,7 +42,7 @@ function login() {
 
 
 
-// ---------- CHECK LOGIN ON PROTECTED PAGES ----------
+// CHECK LOGIN ON PROTECTED PAGES
 function checkLogin() {
     if (!localStorage.getItem("loggedInUser")) {
         window.location.href = "login.html"; 
