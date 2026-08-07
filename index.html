@@ -1,226 +1,290 @@
 <!DOCTYPE html>
 <html>
 <head>
-
-	<meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Wedding Planner & Event Planner</title>
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const user = localStorage.getItem("loggedInUser");
+
+
+      if (!user && window.location.pathname.includes("index.html")) {
+        window.location.href = "login.html";
+      }
+
+    });
+  </script>
 
   <link rel="icon" type="text/css" href="pic/logo.png">
-  <!-- Bootstrap CSS -->
   <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 
-   <!-- fa-fa icon -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- fa-fa icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
   <link rel="stylesheet" type="text/css" href="css.css">
- </head>
+</head>
+
 <body>
-	<!-- Navbar -->
+
+  <!-- Navbar -->
   <nav id="navbar" class="navbar navbar-expand-lg navbar-primary fixed-top navbar-transparent">
-      <!-- Brand -->
-    <a class="navbar-brand" href="index.html"><img src="pic/logo-removebg-preview-removebg-preview.png" style="width: 90px"></a>
-  
-    <!-- Toggler/collapsibe Button -->
-      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="fa fa-bars bg-light" aria-hidden="true"></i>
-      </button>
-  
-      <!-- Navbar links -->
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav  col-md-8 ml-auto">
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#home">HOME</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#about">ABOUT US</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#services">SERVICES</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#gallery">GALLERY</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#video">VIDEO</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#testimonials">TESTIMONIALS</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#contact">CONTACT US</a></b>
-          </li>
-          <li class="nav-item">
-            <b><a class="nav-link a" href="#enquiry">ENQUIRY FORM</a></b>
-          </li>
-        </ul>
-      </div>
-    </nav>
+    <a class="navbar-brand" href="index.html">
+      <img src="pic/logo-removebg-preview-removebg-preview.png" style="width: 90px">
+    </a>
 
-    <!-- Bootstrap JS and dependencies -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Toggler -->
+    <button class="navbar-toggler bg-dark" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+      <i class="fa fa-bars bg-light" aria-hidden="true"></i>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      <ul class="navbar-nav col-md-8 ml-auto">
+
+        <li class="nav-item"><b><a class="nav-link a" href="#home">HOME</a></b></li>
+        <li class="nav-item"><b><a class="nav-link a" href="#about">ABOUT US</a></b></li>
+        <li class="nav-item"><b><a class="nav-link a" href="#services">SERVICES</a></b></li>
+        <li class="nav-item"><b><a class="nav-link a" href="#gallery">GALLERY</a></b></li>
+        <li class="nav-item"><b><a class="nav-link a" href="#testimonials">TESTIMONIALS</a></b></li>
+        <li class="nav-item"><b><a class="nav-link a" href="#contact">CONTACT US</a></b></li>
+        <li class="nav-item"><b><a class="nav-link a" href="Booking.html">BOOK NOW</a></b></li>
 
 
-  <!-- Content Sections -->
-  <section id="home">
-    
-  </section>
+        <li class="nav-item" id="loginItem">
+          <b><a class="nav-link a" href="login.html" id="loginBtn">LOGOUT</a></b>
+        </li>
 
 
+
+      </ul>
+    </div>
+
+  </nav>
+
+  <!-- Bootstrap JS -->
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <script>
-        $(document).ready(function () {
-            // Add scroll event listener
-            $(window).scroll(function () {
-                if ($(window).scrollTop() > 50) {
-                    // Add class when scrolled
-                    $('#navbar').removeClass('navbar-transparent');
-                    $('#navbar').addClass('navbar-scrolled');
-                } else {
-                    // Remove class when at the top
-                    $('#navbar').removeClass('navbar-scrolled');
-                    $('#navbar').addClass('navbar-transparent');
-                }
-            });
-        });
-    </script>
-  
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+  <section id="home"></section>
+
+  <!-- NAVBAR SCROLL EFFECT -->
+  <script>
+    $(document).ready(function () {
+      $(window).scroll(function () {
+        if ($(window).scrollTop() > 50) {
+          $('#navbar').removeClass('navbar-transparent').addClass('navbar-scrolled');
+        } else {
+          $('#navbar').removeClass('navbar-scrolled').addClass('navbar-transparent');
+        }
+      });
+    });
+  </script>
+
   <section id="about" class=" mt-5">
     <div class="col-md-12">
-    <div class="row">
-      <div class="col-md-6" style="padding-top: 60px;padding-bottom: 60px;">
-        <!-- Images -->
-        <img src="pic/about.jpg" style="width: 100%;">
+      <div class="row">
+        <div class="col-md-6" style="padding-top: 60px;padding-bottom: 60px;">
+          <!-- Images -->
+          <img src="pic/about.jpg" style="width: 100%;">
+        </div>
+        <div class="col-md-6 mt-5" style="padding-top: 60px;padding-bottom: 60px;">
+          <center>
+            <h3><b>ABOUT US</b></h3>
+          </center>
+          <p class="mt-5" style="font-size:17px;">Mr. Jitendra Tyagi & Mr. Gulsher Sherani founded Event Planner in
+            2012. With the passion for Wedding Event’s & desire to flourish ventured into this industry. They leveraged
+            their networking talent over the year to become one of the Jodhpur’s top Event Company. When business
+            expended and attracted customer from neighbouring cities.</p>
+          <p style="font-size:17px;">We’re a driven team of wedding enthusiasts working to build a new way of wedding
+            planning through Luxurious wedding destination and amazing customer service. We also has an exclusive
+            vendors list that has help the company shine at every Event. Our unique selling point is that we provide
+            professional services to the people. With our elite services we are here to make your occasions flawless &
+            memorable.</p>
+          <p style="font-size:17px;">Our dedicated team weaves dreams, emotions, relations and responsibilities. Our
+            presence has now become global as we have fulfilled the dreams of many individuals, corporate and families.
+            The inspiration of our team is customer’s desires and their responsibilities. We, Event Planner situated at
+            Air Force Area, Jodhpur, Rajasthan, are specialized in offering complete service for weddings, seminars and
+            events. </p>
+        </div>
       </div>
-      <div class="col-md-6 mt-5" style="padding-top: 60px;padding-bottom: 60px;">
-        <center><h3><b>ABOUT US</b></h3></center>
-        <p class="mt-5"style="font-size:17px;">Mr. Jitendra Tyagi & Mr. Gulsher Sherani founded Event Planner in 2012. With the passion for Wedding Event’s & desire to flourish ventured into this industry. They leveraged their networking talent over the year to become one of the Jodhpur’s top Event Company. When business expended and attracted customer from neighbouring cities.</p>
-        <p style="font-size:17px;">We’re a driven team of wedding enthusiasts working to build a new way of wedding planning through Luxurious wedding destination and amazing customer service. We also has an exclusive vendors list that has help the company shine at every Event. Our unique selling point is that we provide professional services to the people. With our elite services we are here to make your occasions flawless & memorable.</p>
-        <p style="font-size:17px;">Our dedicated team weaves dreams, emotions, relations and responsibilities. Our presence has now become global as we have fulfilled the dreams of many individuals, corporate and families. The inspiration of our team is customer’s desires and their responsibilities. We, Event Planner situated at Air Force Area, Jodhpur, Rajasthan, are specialized in offering complete service for weddings, seminars and events. </p>
-      </div>
-    </div>
     </div>
   </section>
 
-  
+
   <section id="services" style="padding-top: 60px;">
     <div class="col-md-12">
-    <center><h1 style="padding-top: 60px">SERVICES</h1></center></div>
+      <center>
+        <h1 style="padding-top: 60px">SERVICES</h1>
+      </center>
+    </div>
     <div class="col-md-12">
-      <div class="row">
+  <div class="row">
 
-             <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                <center><img src="pic/s1.jpg" style="width: 90%" class="mt-3"></center>
-                <center>
-                  <p class="text-dark m-0" style="font-size: 18px;"><b>Venue Booking</b></p>
-                </center>
-                <p class="text-dark m-0">We help you find the right space that matches your budget.</p>
-              </div>
-
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s2.jpg" style="width: 90%" class="mt-3"></center>
-                  <center>
-                    <p class="text-dark m-0" style="font-size: 18px;"><b>Decoration & Design </b></p>
-                  </center>
-                  <p class="text-dark m-0">Professionally designed decor at an attractive price.</p>
-                </div>
-
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s3.jpg" style="width: 90%" class="mt-3"></center>
-                    <center>
-                    	<p class="text-dark m-0" style="font-size: 18px;"><b>Wedding Management Service</b></p>
-                  </center>
-                  <p class="text-dark m-0">Contact us for the best wedding planners & make your wedding dreamy & nothing less than a fairy tale. </p>
-                </div>
-
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s4.jpg" style="width: 90%" class="mt-3"></center>
-                  <center>
-                    <p class="text-dark m-0" style="font-size: 18px;"><b>Catering Services</b></p>
-                  </center>
-                  <p class="text-dark m-0">Delicious menus covering all cuisines and price ranges.</p>
-                </div>
-
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s5.jpg" style="width: 90%" class="mt-3"></center>
-                  <center>
-                    <p class="text-dark m-0" style="font-size: 18px;"><b>Light Decoration</b></p>
-                  </center>
-                  <p class="text-dark m-0">Lighting enhances the beauty of the venue and brightens up the ambience.</p>
-                </div>
-                
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s6.jpg" style="width: 90%" class="mt-3"></center>
-                  <center>
-                    <p class="text-dark m-0" style="font-size: 18px;"><b>Sound Systems</b></p>
-                  </center>
-                  <p class="text-dark m-0">We provide the best sound systems to make your events cheerful and memorable.</p>
-                </div>
-
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s7.jpg" style="width: 90%" class="mt-3"></center>
-                  <center>
-                    <p class="text-dark m-0" style="font-size: 18px;"><b>Logistics</b></p>
-                  </center>
-                  <p class="text-dark m-0">We oversee wedding logistics, hospitality, and transportation arrangements for guests.</p>
-                </div>
-
-                <div class="col-md-3 mt-3" style="box-shadow: 0px 0px 30px #c5c5c545">
-                	<center><img src="pic/s8.jpg" style="width: 90%" class="mt-3"></center>
-                  <center>
-                    <p class="text-dark m-0" style="font-size: 18px;"><b>Invitations & Gifts</b></p>
-                  </center>
-                  <p class="text-dark m-0">Your wedding invitations, favours, and gifts will be conceptualized by us.</p>
-                </div>
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s1.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Venue Booking</b></h4>
+            <p>We help you find the right space that matches your budget.</p>
+          </div>
+        </div>
       </div>
     </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s2.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Decoration & Design</b></h4>
+            <p>Professionally designed decor at an attractive price.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s3.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Wedding Management Service</b></h4>
+            <p>Make your wedding dreamy & nothing less than a fairy tale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s4.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Catering Services</b></h4>
+            <p>Delicious menus covering all cuisines and price ranges.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s5.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Light Decoration</b></h4>
+            <p>Lighting enhances the beauty of the venue and ambience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s6.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Sound Systems</b></h4>
+            <p>Best sound systems to make your events cheerful.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s7.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Logistics</b></h4>
+            <p>We oversee logistics, hospitality & transportation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mt-3">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="pic/s8.jpg">
+          </div>
+          <div class="flip-back">
+            <h4><b>Invitations & Gifts</b></h4>
+            <p>Your wedding invitations, favours & gifts conceptualized.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
   </section>
-  
+
 
   <section id="gallery" style="padding-top: 60px;">
     <div class="col-md-12">
-    <center><h1 style="padding-top: 60px;">GALLERY</h1></center></div>
+      <center>
+        <h1 style="padding-top: 60px;">GALLERY</h1>
+      </center>
+    </div>
     <div class="row">
-    	<div class="col-md-4">
-    		<center><img src="pic/g1.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
-    	<div class="col-md-4">
-    		<center><img src="pic/g2.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
-    	<div class="col-md-4">
-    		<center><img src="pic/g3.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
+      <div class="col-md-4">
+        <center><img src="pic/g1.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
+      <div class="col-md-4">
+        <center><img src="pic/g2.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
+      <div class="col-md-4">
+        <center><img src="pic/g3.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
     </div>
     <br>
     <div class="row">
-    	<div class="col-md-4">
-    		<center><img src="pic/g4.jpg"  class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
-    	<div class="col-md-4">
-    		<center><img src="pic/g5.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
-    	<div class="col-md-4">
-    		<center><img src="pic/g6.jpg" class=" mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
+      <div class="col-md-4">
+        <center><img src="pic/g4.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
+      <div class="col-md-4">
+        <center><img src="pic/g5.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
+      <div class="col-md-4">
+        <center><img src="pic/g6.jpg" class=" mt-5" style="width: 90%;height: 100%"></center>
+      </div>
     </div>
     <br>
     <div class="row">
-    	<div class="col-md-4">
-    		<center><img src="pic/g7.jpg"  class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
-    	<div class="col-md-4">
-    		<center><img src="pic/g8.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
-    	<div class="col-md-4">
-    		<center><img src="pic/g9.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
-    	</div>
+      <div class="col-md-4">
+        <center><img src="pic/g7.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
+      <div class="col-md-4">
+        <center><img src="pic/g8.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
+      <div class="col-md-4">
+        <center><img src="pic/g9.jpg" class="mt-5" style="width: 90%;height: 100%"></center>
+      </div>
     </div>
   </section>
-<!--
+  <!--
   <section id="video" class="container mt-5">
     <center><h1>VIDEO</h1></center>
   </section>
@@ -228,68 +292,110 @@
 
   <section id="testimonials" class="mt-5">
     <div class="col-md-12">
-    <center><h1 style="padding-top: 60px">TESTIMONIALS</h1></center></div>
-    		<!-- silder-->
-			    <div class="col-md-12 mt-5">
-			  <div class="row" style="height: 335px">
-			<div id="testimonialCarousel" class="carousel slide" data-ride="carousel">
-			    <div class="carousel-inner">
-			        <div class="carousel-item active">
-			            <center><div class="testimonial col-md-4">
-			                <h5>Vijay Daga</h5>
-			                <p>We personally recommend them. We have worked with them for our Family Functions and Weddings. We thank them for making the ceremony memorable and a beautiful dream come true for all our family members and friends. Event Planner have a professional team, with a friendly and personal approach. Each and every arrangement planned was beautifully and smoothly executed with perfection. 5 star to them.</p>
-			            </div></center>
-			        </div>
-			        <div class="carousel-item">
-			            <center><div class="testimonial col-md-4">
-			                <h5>Shailesh Purohit</h5>
-			                <p>The experience of working with the event planner team was great! Pains taking, ready to work flexibly, we had our event planned in open in the month of July (rainy season), efficiently managed by the team. Appreciate the entire team to make the event a success. Surely when you plan a large event it is odd to have some challenges, learning from the experience the team is quick and adaptive to resolve.</p>
-			            </div></center>
-			        </div>
-			        <div class="carousel-item">
-			            <center><div class="testimonial col-md-4">
-			                <h5>Gajendra Lodha</h5>
-			                <p>For my daughter's marriage event they did excellent arrangements as per our expectations with proper coordination with Hotel managements. It was for three days including Mehandi, Haldi, and wedding ceremony and reception at Hotel Zone by the Park, Jodhpur. All the family members and guests enjoyed the function.</p>
-			            </div></center>
-			        </div>
-			    </div>
-			    <a class="carousel-control-prev" href="#testimonialCarousel" role="button" data-slide="prev">
-			        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-			        <span class="sr-only">Previous</span>
-			    </a>
-			    <a class="carousel-control-next" href="#testimonialCarousel" role="button" data-slide="next">
-			        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-			        <span class="sr-only">Next</span>
-			    </a>
-			    </div>
-			</div>
-			</div>
-			<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-			<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
-			<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+      <center>
+        <h1 style="padding-top: 60px">TESTIMONIALS</h1>
+      </center>
+    </div>
+    <!-- silder-->
+    <div class="col-md-12 mt-5">
+      <div class="row" style="height: 335px">
+        <div id="testimonialCarousel" class="carousel slide" data-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <center>
+                <div class="testimonial col-md-4">
+                  <h5>Vijay Daga</h5>
+                  <p>We personally recommend them. We have worked with them for our Family Functions and Weddings. We
+                    thank them for making the ceremony memorable and a beautiful dream come true for all our family
+                    members and friends. Event Planner have a professional team, with a friendly and personal approach.
+                    Each and every arrangement planned was beautifully and smoothly executed with perfection. 5 star to
+                    them.</p>
+                </div>
+              </center>
+            </div>
+            <div class="carousel-item">
+              <center>
+                <div class="testimonial col-md-4">
+                  <h5>Shailesh Purohit</h5>
+                  <p>The experience of working with the event planner team was great! Pains taking, ready to work
+                    flexibly, we had our event planned in open in the month of July (rainy season), efficiently managed
+                    by the team. Appreciate the entire team to make the event a success. Surely when you plan a large
+                    event it is odd to have some challenges, learning from the experience the team is quick and adaptive
+                    to resolve.</p>
+                </div>
+              </center>
+            </div>
+            <div class="carousel-item">
+              <center>
+                <div class="testimonial col-md-4">
+                  <h5>Gajendra Lodha</h5>
+                  <p>For my daughter's marriage event they did excellent arrangements as per our expectations with
+                    proper coordination with Hotel managements. It was for three days including Mehandi, Haldi, and
+                    wedding ceremony and reception at Hotel Zone by the Park, Jodhpur. All the family members and guests
+                    enjoyed the function.</p>
+                </div>
+              </center>
+            </div>
+          </div>
+          <a class="carousel-control-prev" href="#testimonialCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+          </a>
+          <a class="carousel-control-next" href="#testimonialCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
   </section>
 
 
   <section id="contact" class="mt-5 bg">
-    <center><h1>CONTACT US</h1></center>
+    <center>
+      <h1>CONTACT US</h1>
+    </center>
     <div class="">
-        <div class="contact-form mt-5">
-            <form>
-                <div class="form-group">
-                    <input type="text" class="form-control" id="fullName" placeholder="Full Name" style="border:2px solid black">
-                </div>
-                <div class="form-group">
-                    <input type="tel" class="form-control" id="mobileNumber" placeholder="Mobile Number" style="border:2px solid black">
-                </div>
-                <div class="form-group">
-                    <input type="email" class="form-control" id="emailID" placeholder="Email ID" style="border:2px solid black">
-                </div>
-                <div class="form-group">
-                    <textarea class="form-control" id="message" rows="4" placeholder="Message" style="border:2px solid black"></textarea>
-                </div>
-                <center><button type="submit" class="btn btn-submit btn-block">Submit</button></center>
-            </form>
-        </div>
+      <div class="contact-form mt-5">
+        <form id="contactForm">
+          <div class="form-group">
+            <input type="text" class="form-control" id="fullName" placeholder="Full Name"
+              style="border:2px solid black" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" class="form-control" id="mobileNumber" placeholder="Mobile Number"
+              style="border:2px solid black" required>
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-control" id="emailID" placeholder="Email ID" style="border:2px solid black" required>
+          </div>
+          <div class="form-group">
+            <textarea class="form-control" id="contactMessage" rows="4" placeholder="Message"
+              style="border:2px solid black" required></textarea>
+          </div>
+          <center><button type="submit" class="btn btn-submit btn-block">Submit</button></center>
+        </form>
+        <script>
+          document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const contact = {
+              name: document.getElementById("fullName").value.trim(),
+              phone: document.getElementById("mobileNumber").value.trim(),
+              email: document.getElementById("emailID").value.trim(),
+              message: document.getElementById("contactMessage").value.trim(),
+              date: new Date().toISOString()
+            };
+            const contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+            contacts.push(contact);
+            localStorage.setItem("contacts", JSON.stringify(contacts));
+            alert("Thank you! Your message has been sent.");
+            this.reset();
+          });
+        </script>
+      </div>
     </div>
 
     <!-- Bootstrap JS, Popper.js, and jQuery -->
@@ -300,57 +406,60 @@
 
 
   <!-- maps -->
-    <div class="col-md-12 mt-5">
-      <div class="row">
-        <div class="col-md-6">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d34110145.76702757!2d120.34020279193588!3d-28.649090514930112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2b2bfd076787c5df%3A0x538267a1955b1352!2sAustralia!5e0!3m2!1sen!2sin!4v1718268754736!5m2!1sen!2sin" width="90%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="ml-5"></iframe>
-        </div>
-        <div class="col-md-6" style="padding-left: 90px;">
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-1">
-                  <i class="fa fa-map-marker ic" aria-hidden="true"></i>
-              </div>
-              <div class="col-md-11" style="padding-left: 35px">
-                
-                  <p>Office Address</p>
-                  <p class="text-secondary">Australia</p>
-                
-              </div>
+  <div class="col-md-12 mt-5">
+    <div class="row">
+      <div class="col-md-6">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d34110145.76702757!2d120.34020279193588!3d-28.649090514930112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2b2bfd076787c5df%3A0x538267a1955b1352!2sAustralia!5e0!3m2!1sen!2sin!4v1718268754736!5m2!1sen!2sin"
+          width="90%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" class="ml-5"></iframe>
+      </div>
+      <div class="col-md-6" style="padding-left: 90px;">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-1">
+              <i class="fa fa-map-marker ic" aria-hidden="true"></i>
+            </div>
+            <div class="col-md-11" style="padding-left: 35px">
 
-              <div class="col-md-1 mt-3">
-                  <i class="fa fa-envelope ic" aria-hidden="true"></i>
-              </div>
-              <div class="col-md-11 mt-3" style="padding-left: 35px">
-          
-                  <span>Mail ID</span>
-                  <p class="text-secondary">abcd@gmail.com</p>
-                
-              </div>
-
-              <div class="col-md-1 mt-3">
-                  <i class="fa fa-phone ic" aria-hidden="true" style="padding-top: 15px"></i>
-              </div>
-              <div class="col-md-11 mt-3" style="padding-left: 35px">
-                
-                  <span>Call Us</span>
-                  <p class="text-secondary">+91 15115154</p>
-                  <p class="text-secondary">+91 15115154</p>
-                
-              </div>
-
-              <div class="col-md-1 mt-3">
-                  <i class="fa fa-clock-o ic" aria-hidden="true"></i>
-              </div>
-              <div class="col-md-11 mt-3" style="padding-left: 35px">
-                
-                  <span>Our Timing</span>
-                  <p class="text-secondary">Mon - Sun : 09:00 AM - 09:00 PM</p>
-                
-              </div>
+              <p>Office Address</p>
+              <p class="text-secondary">Australia</p>
 
             </div>
+
+            <div class="col-md-1 mt-3">
+              <i class="fa fa-envelope ic" aria-hidden="true"></i>
+            </div>
+            <div class="col-md-11 mt-3" style="padding-left: 35px">
+
+              <span>Mail ID</span>
+              <p class="text-secondary">abcd@gmail.com</p>
+
+            </div>
+
+            <div class="col-md-1 mt-3">
+              <i class="fa fa-phone ic" aria-hidden="true" style="padding-top: 15px"></i>
+            </div>
+            <div class="col-md-11 mt-3" style="padding-left: 35px">
+
+              <span>Call Us</span>
+              <p class="text-secondary">+91 15115154</p>
+              <p class="text-secondary">+91 15115154</p>
+
+            </div>
+
+            <div class="col-md-1 mt-3">
+              <i class="fa fa-clock-o ic" aria-hidden="true"></i>
+            </div>
+            <div class="col-md-11 mt-3" style="padding-left: 35px">
+
+              <span>Our Timing</span>
+              <p class="text-secondary">Mon - Sun : 09:00 AM - 09:00 PM</p>
+
+            </div>
+
           </div>
+        </div>
       </div>
     </div>
   </div>
@@ -363,29 +472,31 @@
       <div class="col-md-6"></div>
       <div class="col-md-4"></div>
       <div class="col-md-2">
-          <span class="ml-2"><i class="fa fa-facebook-square asd" aria-hidden="true"></i></span>
-          <span class="ml-2"><i class="fa fa-linkedin-square asd" aria-hidden="true"></i></span>
-          <span class="ml-2"><i class="fa fa-instagram asd" aria-hidden="true"></i></span>
-          <span class="ml-2"><i class="fa fa-twitter-square asd" aria-hidden="true"></i></span>
-          <span class="ml-2"><i class="fa fa-pinterest asd" aria-hidden="true"></i></span>
-          <span class="ml-2"><i class="fa fa-youtube-square asd" aria-hidden="true"></i></span>
+        <span class="ml-2"><i class="fa fa-facebook-square asd" aria-hidden="true"></i></span>
+        <span class="ml-2"><i class="fa fa-linkedin-square asd" aria-hidden="true"></i></span>
+        <span class="ml-2"><i class="fa fa-instagram asd" aria-hidden="true"></i></span>
+        <span class="ml-2"><i class="fa fa-twitter-square asd" aria-hidden="true"></i></span>
+        <span class="ml-2"><i class="fa fa-pinterest asd" aria-hidden="true"></i></span>
+        <span class="ml-2"><i class="fa fa-youtube-square asd" aria-hidden="true"></i></span>
       </div>
     </div>
   </div>
   <div class="col-md-12">
     <div class="row">
       <div class="col-md-6">
-        <a href="#home" class="a" >HOME</a>
+        <a href="#home" class="a">HOME</a>
         <a href="#services" class="ml-2 a">SERVICES</a>
         <a href="#about" class="ml-2 a">ABOUT US</a>
         <a href="#gallery" class="ml-2 a">GALLERY</a>
       </div>
       <div class="col-md-1"></div>
       <div class="col-md-5">
-        <p style="font-size: inherit;" class="ml-5">+91 15115154  +91 15115154  abcd@gmail.com</p>
+        <p style="font-size: inherit;" class="ml-5">+91 15115154 +91 15115154 abcd@gmail.com</p>
       </div>
     </div>
   </div>
 
+
 </body>
+
 </html>
