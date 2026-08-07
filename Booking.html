@@ -95,8 +95,8 @@
                     <td>${b.date}</td>
                     <td>${b.message}</td>
                     <td>
-                        <span class="badge badge-${b.status === "Accepted" ? "success" : "warning"}">
-                            ${b.status}
+                        <span class="badge badge-${b.status === "Accepted" ? "success" : b.status === "Rejected" ? "danger" : "warning"}">
+                            ${b.status || "Pending"}
                         </span>
                     </td>
                 </tr>

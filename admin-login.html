@@ -70,6 +70,10 @@
 </div>
 
 <script>
+    if (localStorage.getItem("adminLoggedIn") === "true") {
+        window.location.href = "admin.html";
+    }
+
     function selectRole(role) {
         document.getElementById("userTab").classList.remove("active");
         document.getElementById("adminTab").classList.remove("active");

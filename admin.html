@@ -4,138 +4,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel</title>
+    <title>Admin Panel - Event Management</title>
 
-    <!-- Bootstrap 4 -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="admin.css">
 </head>
 
-<body class="bg-light">
+<body class="admin-body">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-dark  px-3">
-        <a class="navbar-brand text-dark" href="#"><b>Admin Panel</b></a>
-        <button class="btn btn-danger" id="logoutBtn">Logout</button>
-    </nav>
+    <div class="admin-wrapper">
 
-    <div class="container mt-4">
-
-        <div class="row text-center mb-4">
-
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm border-primary">
-                    <div class="card-body">
-                        <h4 class="text-primary" id="totalBookings">0</h4>
-                        <p>Total Bookings</p>
-                    </div>
-                </div>
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-header">
+                <h4><i class="fa fa-calendar"></i> Event Admin</h4>
+                <small>Management Panel</small>
             </div>
 
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm border-warning">
-                    <div class="card-body">
-                        <h4 class="text-warning" id="pendingBookings">0</h4>
-                        <p>Pending</p>
-                    </div>
+            <ul class="admin-nav">
+                <li class="admin-nav-item">
+                    <button class="admin-nav-link active" data-section="dashboard">
+                        <i class="fa fa-dashboard"></i> Dashboard
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button class="admin-nav-link" data-section="bookings">
+                        <i class="fa fa-book"></i> Bookings
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button class="admin-nav-link" data-section="users">
+                        <i class="fa fa-users"></i> Users
+                    </button>
+                </li>
+                <li class="admin-nav-item">
+                    <button class="admin-nav-link" data-section="contacts">
+                        <i class="fa fa-envelope"></i> Contact Messages
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <div class="admin-topbar">
+                <div class="d-flex align-items-center">
+                    <button class="sidebar-toggle mr-3" id="sidebarToggle">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h5 id="pageTitle">Dashboard</h5>
                 </div>
+                <button class="btn btn-danger btn-sm" id="logoutBtn">
+                    <i class="fa fa-sign-out"></i> Logout
+                </button>
             </div>
 
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm border-success">
-                    <div class="card-body">
-                        <h4 class="text-success" id="acceptedBookings">0</h4>
-                        <p>Accepted</p>
+            <div class="admin-content">
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="admin-section active">
+                    <div class="row mb-4">
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="stat-card primary">
+                                <h3 id="totalBookings">0</h3>
+                                <p><i class="fa fa-book"></i> Total Bookings</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="stat-card warning">
+                                <h3 id="pendingBookings">0</h3>
+                                <p><i class="fa fa-clock-o"></i> Pending</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="stat-card success">
+                                <h3 id="acceptedBookings">0</h3>
+                                <p><i class="fa fa-check-circle"></i> Accepted</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="stat-card danger">
+                                <h3 id="rejectedBookings">0</h3>
+                                <p><i class="fa fa-times-circle"></i> Rejected</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="stat-card info">
+                                <h3 id="totalUsers">0</h3>
+                                <p><i class="fa fa-users"></i> Registered Users</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 mb-3">
+                            <div class="stat-card primary">
+                                <h3 id="totalContacts">0</h3>
+                                <p><i class="fa fa-envelope"></i> Contact Messages</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>Quick Actions</h5>
+                        </div>
+                        <div class="admin-card-body p-4">
+                            <button class="btn btn-admin-primary mr-2 mb-2" onclick="showSection('bookings')">
+                                <i class="fa fa-book"></i> Manage Bookings
+                            </button>
+                            <button class="btn btn-outline-primary mr-2 mb-2" onclick="showSection('users')">
+                                <i class="fa fa-users"></i> View Users
+                            </button>
+                            <button class="btn btn-outline-primary mb-2" onclick="showSection('contacts')">
+                                <i class="fa fa-envelope"></i> View Messages
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bookings Section -->
+                <section id="bookings" class="admin-section">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>All Bookings</h5>
+                            <div class="filter-bar">
+                                <input type="text" id="bookingSearch" class="form-control form-control-sm"
+                                    placeholder="Search name, email, event...">
+                                <select id="bookingFilter" class="form-control form-control-sm">
+                                    <option value="all">All Status</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Accepted">Accepted</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="table-responsive">
+                                <table class="table admin-table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Event</th>
+                                            <th>Date</th>
+                                            <th>Message</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bookingTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="users" class="admin-section">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>Registered Users</h5>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="table-responsive">
+                                <table class="table admin-table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Username</th>
+                                            <th>Password</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contacts Section -->
+                <section id="contacts" class="admin-section">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <h5>Contact Form Messages</h5>
+                        </div>
+                        <div class="admin-card-body">
+                            <div class="table-responsive">
+                                <table class="table admin-table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+                                            <th>Message</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contactsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
             </div>
-
-        </div>
-
-        <h2 class="text-center mb-4">All Bookings</h2>
-
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped">
-                <thead class="thead-dark">
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Event</th>
-                        <th>Date</th>
-                        <th>Message</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="bookingTable"></tbody>
-            </table>
-        </div>
+        </main>
     </div>
 
-    <script>
-        function loadDashboardStats() {
-            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
-
-            let total = bookings.length;
-            let pending = bookings.filter(b => !b.status || b.status === "Pending").length;
-            let accepted = bookings.filter(b => b.status === "Accepted").length;
-
-            document.getElementById("totalBookings").textContent = total;
-            document.getElementById("pendingBookings").textContent = pending;
-            document.getElementById("acceptedBookings").textContent = accepted;
-        }
-
-        function loadBookings() {
-            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
-            let table = document.getElementById("bookingTable");
-            table.innerHTML = "";
-
-            bookings.forEach((b, index) => {
-                table.innerHTML += `
-                    <tr>
-                        <td>${b.name}</td>
-                        <td>${b.email}</td>
-                        <td>${b.eventType}</td>
-                        <td>${b.date}</td>
-                        <td>${b.message}</td>
-                        <td>
-                            <span class="badge badge-${b.status === "Accepted" ? "success" : "warning"}">
-                                ${b.status || "Pending"}
-                            </span>
-                        </td>
-                        <td>
-                            <button class="btn btn-success btn-sm" onclick="acceptBooking(${index})">Accept</button>
-                            <button class="btn btn-danger btn-sm" onclick="deleteBooking(${index})">Delete</button>
-                        </td>
-                    </tr>`;
-            });
-        }
-
-        function acceptBooking(index) {
-            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
-            bookings[index].status = "Accepted";
-            localStorage.setItem("bookings", JSON.stringify(bookings));
-
-            loadBookings();
-            loadDashboardStats();
-        }
-
-        function deleteBooking(index) {
-            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
-            bookings.splice(index, 1);
-            localStorage.setItem("bookings", JSON.stringify(bookings));
-
-            loadBookings();
-            loadDashboardStats();
-        }
-
-        document.getElementById("logoutBtn").addEventListener("click", function () {
-            localStorage.removeItem("adminLoggedIn");
-            window.location.href = "admin-login.html";
-        });
-
-        loadBookings();
-        loadDashboardStats();
-    </script>
+    <script src="admin.js"></script>
 
 </body>
 
