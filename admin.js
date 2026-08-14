@@ -54,9 +54,11 @@ function loadDashboardStats() {
 }
 
 function loadBookingsTable(filter = "all", search = "") {
-    let bookings = getBookings();
+    const allBookings = getBookings();
     const table = document.getElementById("bookingTable");
     table.innerHTML = "";
+
+    let bookings = allBookings.map((b, origIndex) => ({ ...b, origIndex }));
 
     if (filter !== "all") {
         bookings = bookings.filter(b => (b.status || "Pending") === filter);
@@ -77,12 +79,21 @@ function loadBookingsTable(filter = "all", search = "") {
     }
 
     bookings.forEach((b) => {
-        const index = getBookings().indexOf(b);
-        const actions = (b.status || "Pending") === "Pending"
-            ? `<button class="btn btn-success btn-sm mr-1" onclick="acceptBooking(${index})">Accept</button>
-               <button class="btn btn-warning btn-sm mr-1" onclick="rejectBooking(${index})">Reject</button>
-               <button class="btn btn-danger btn-sm" onclick="deleteBooking(${index})">Delete</button>`
-            : `<button class="btn btn-danger btn-sm" onclick="deleteBooking(${index})">Delete</button>`;
+        const index = b.origIndex;
+        const status = b.status || "Pending";
+        let actions = "";
+
+        if (status === "Pending") {
+            actions = `<button class="btn btn-success btn-sm mr-1" onclick="acceptBooking(${index})">Accept</button>
+                       <button class="btn btn-warning btn-sm mr-1" onclick="rejectBooking(${index})">Reject</button>
+                       <button class="btn btn-danger btn-sm" onclick="deleteBooking(${index})">Delete</button>`;
+        } else if (status === "Accepted") {
+            actions = `<button class="btn btn-warning btn-sm mr-1" onclick="rejectBooking(${index})">Reject</button>
+                       <button class="btn btn-danger btn-sm" onclick="deleteBooking(${index})">Delete</button>`;
+        } else if (status === "Rejected") {
+            actions = `<button class="btn btn-success btn-sm mr-1" onclick="acceptBooking(${index})">Accept</button>
+                       <button class="btn btn-danger btn-sm" onclick="deleteBooking(${index})">Delete</button>`;
+        }
 
         table.innerHTML += `
             <tr>
@@ -119,9 +130,11 @@ function rejectBooking(index) {
 function deleteBooking(index) {
     if (!confirm("Are you sure you want to delete this booking?")) return;
     const bookings = getBookings();
-    bookings.splice(index, 1);
-    saveBookings(bookings);
-    refreshAdminData();
+    if (bookings[index] !== undefined) {
+        bookings.splice(index, 1);
+        saveBookings(bookings);
+        refreshAdminData();
+    }
 }
 
 function loadUsersTable() {
